@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Demo Shop</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 16px;color:#1b2230}
+h1{margin-bottom:4px}
+.sub{color:#5d6678;margin-top:0}
+.card{border:1px solid #dde1e8;border-radius:10px;padding:16px;margin:12px 0}
+a.btn{display:inline-block;margin-top:8px;padding:8px 14px;background:#0f766e;color:#fff;
+      text-decoration:none;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>Demo Shop</h1>
+<p class="sub">Intentionally vulnerable lab site — for SQL injection practice only.</p>
+
+<div class="card">
+<h2>Login</h2>
+<p>Try to log in as <code>admin</code> without knowing the password.</p>
+<a class="btn" href="/login">Go to login</a>
+</div>
+
+<div class="card">
+<h2>Product search</h2>
+<p>Search the product catalog. The search box is also vulnerable.</p>
+<a class="btn" href="/search">Go to search</a>
+</div>
+</body>
+</html>

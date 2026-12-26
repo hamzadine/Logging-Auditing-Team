@@ -1,0 +1,6 @@
+instance/*.db
+instance/*.log
+access.log
+venv/
+__pycache__/
+*.py[cod]

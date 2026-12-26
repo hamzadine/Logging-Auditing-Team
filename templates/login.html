@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login — Demo Shop</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:480px;margin:60px auto;padding:0 16px;color:#1b2230}
+input{display:block;width:100%;padding:8px;margin:6px 0 14px;border:1px solid #dde1e8;border-radius:6px;
+      box-sizing:border-box}
+button{padding:8px 16px;background:#0f766e;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.error{background:#fdecea;color:#b3261e;padding:10px;border-radius:6px;margin-bottom:12px}
+.welcome{background:#dcefe3;color:#0f766e;padding:14px;border-radius:8px}
+a{color:#0f766e}
+</style>
+</head>
+<body>
+<p><a href="/">&larr; back</a></p>
+<h1>Login</h1>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+{% if user %}
+<div class="welcome">
+  <strong>Welcome, {{ user.username }}!</strong><br>
+  Admin: {{ "YES" if user.is_admin else "no" }}
+</div>
+{% else %}
+<form method="post">
+  <label>Username</label>
+  <input type="text" name="username" autocomplete="off">
+  <label>Password</label>
+  <input type="text" name="password" autocomplete="off">
+  <button type="submit">Log in</button>
+</form>
+{% endif %}
+</body>
+</html>

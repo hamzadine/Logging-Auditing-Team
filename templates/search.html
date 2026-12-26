@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Search — Demo Shop</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 16px;color:#1b2230}
+input{padding:8px;width:70%;border:1px solid #dde1e8;border-radius:6px}
+button{padding:8px 16px;background:#0f766e;color:#fff;border:none;border-radius:6px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #dde1e8}
+.error{background:#fdecea;color:#b3261e;padding:10px;border-radius:6px;margin-top:12px}
+a{color:#0f766e}
+</style>
+</head>
+<body>
+<p><a href="/">&larr; back</a></p>
+<h1>Product search</h1>
+
+<form method="get">
+  <input type="text" name="q" value="{{ q or '' }}" placeholder="search products...">
+  <button type="submit">Search</button>
+</form>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+{% if results %}
+<table>
+<tr><th>Name</th><th>Description</th><th>Price</th></tr>
+{% for name, description, price in results %}
+<tr><td>{{ name }}</td><td>{{ description }}</td><td>${{ "%.2f"|format(price) }}</td></tr>
+{% endfor %}
+</table>
+{% elif q %}
+<p>No results.</p>
+{% endif %}
+</body>
+</html>
