@@ -1,0 +1,22 @@
+# Reference excerpt, not a full copy of the running filebeat.yml.
+# The remote-team-logs input was recovered from the project's integration recap.
+# Local input and localhost Logstash output are reconstructed from project notes.
+filebeat.inputs:
+  - type: filestream
+    id: remote-team-logs
+    enabled: true
+    paths:
+      - /var/log/remote/*/syslog.log
+    tags: ["team-syslog"]
+
+  - type: filestream
+    id: local-linux-logs
+    enabled: true
+    paths:
+      - /var/log/*.log
+
+output.logstash:
+  hosts: ["127.0.0.1:5044"]
+
+# In the real deployment, retain any existing inputs, modules, processors,
+# registry state, TLS settings, and output settings after reviewing the file.

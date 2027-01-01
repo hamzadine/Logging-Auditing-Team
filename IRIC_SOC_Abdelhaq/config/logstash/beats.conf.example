@@ -1,0 +1,27 @@
+# Reconstructed reference pipeline, NOT the original live beats.conf.
+# This example listens only on the central host; do not expose 5044 publicly.
+# Obtain the original filter and output settings from the running Ubuntu VM.
+input {
+  beats {
+    host => "127.0.0.1"
+    port => 5044
+  }
+}
+
+# The actual parsing and team host normalization must be copied from the live
+# configuration. This minimum example does not replace those filters.
+
+output {
+  elasticsearch {
+    hosts => ["https://localhost:9200"]
+    user => "${IRIC_ES_USER}"
+    password => "${IRIC_ES_PASSWORD}"
+    ssl_certificate_authorities => ["/path/to/trusted/http_ca.crt"]
+    index => "vm-logs-%{+YYYY.MM.dd}"
+    ilm_enabled => false
+    data_stream => false
+  }
+}
+
+# Store IRIC_ES_USER and IRIC_ES_PASSWORD in the Logstash keystore locally.
+# Ensure the configured CA path and least-privilege user are correct.

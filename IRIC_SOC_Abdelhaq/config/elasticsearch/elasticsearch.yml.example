@@ -1,0 +1,9 @@
+# Reference settings only. Preserve the installed Elasticsearch 8.15 security
+# auto-configuration and certificate settings from the live VM.
+http.host: 127.0.0.1
+http.port: 9200
+xpack.security.enabled: true
+
+# Never replace the generated HTTP/transport TLS configuration or credentials
+# with this excerpt. The actual node name, cluster name, and other settings
+# must be exported from /etc/elasticsearch/elasticsearch.yml.

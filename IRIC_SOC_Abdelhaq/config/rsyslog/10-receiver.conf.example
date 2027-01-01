@@ -1,0 +1,16 @@
+# Documented receiver from the December 23 integration recap.
+# Replace COLLECTOR_TAILSCALE_IP with your private collector address.
+# Ensure imtcp is loaded only once across the active rsyslog configuration.
+module(load="imtcp")
+
+template(name="RemoteHostFile" type="list") {
+    constant(value="/var/log/remote/")
+    property(name="hostname" securePath="replace")
+    constant(value="/syslog.log")
+}
+
+ruleset(name="RemoteLogs") {
+    action(type="omfile" dynaFile="RemoteHostFile" createDirs="on")
+}
+
+input(type="imtcp" address="COLLECTOR_TAILSCALE_IP" port="514" ruleset="RemoteLogs")

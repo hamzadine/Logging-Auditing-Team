@@ -1,0 +1,9 @@
+# Reference settings only, not a copy of the installed kibana.yml.
+# Keep the service restricted to localhost or the authorized private interface.
+server.host: "127.0.0.1"
+server.port: 5601
+elasticsearch.hosts: ["https://localhost:9200"]
+elasticsearch.ssl.certificateAuthorities: ["/path/to/trusted/http_ca.crt"]
+
+# Preserve the real deployment's TLS configuration and local Kibana keystore.
+# Do not commit Elasticsearch service credentials or Kibana encryption keys.
