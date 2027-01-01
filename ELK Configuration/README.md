@@ -1,4 +1,4 @@
-# IRIC SOC — Abdelhaq configuration package
+# IRIC SOC —  configuration package
 
 **Project:** Centralized Linux logging, auditing and intrusion detection  
 **Owner of this contribution:** Abdelhaq — IRIC 1, ENSA Khouribga  
